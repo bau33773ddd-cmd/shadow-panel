@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090c"><title>Shadow Panel — Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#09090c;--panel:#141419;--red:#ef233c;--muted:#aaaab4;--line:#30303a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#351016,transparent 34%),var(--bg);color:#f5f5f7;font:15px system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#ff4257,#9c1022);display:grid;place-items:center;font-weight:900}h1{font-size:18px;letter-spacing:1.5px;margin:0}.sub{font-size:11px;color:var(--muted);letter-spacing:1px}.pill{border:1px solid #633039;color:#ff9aa5;border-radius:30px;padding:6px 10px;font-size:11px}
+.hero,.card{background:#15151b;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:12px}.hero{background:linear-gradient(135deg,#21171b,#111116);border-color:#49212a}.eyebrow,.section-title{color:#ff8794;font-size:11px;letter-spacing:1.7px;font-weight:800}.hero h2{font-size:24px;margin:8px 0}.hero p,.desc{color:#b8b8c1;font-size:13px;line-height:1.5}.notice{background:#24191b;border:1px solid #633039;border-radius:12px;padding:12px;color:#ffc1c8;font-size:12px;line-height:1.5;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{margin:0}.card h3{margin:0 0 5px;font-size:15px}.row,.field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.switch{width:48px;height:27px;border:0;border-radius:30px;background:#444;padding:3px}.switch:before{content:"";display:block;width:21px;height:21px;background:white;border-radius:50%;transition:.2s}.switch[aria-checked=true]{background:var(--red)}.switch[aria-checked=true]:before{transform:translateX(21px)}.full{grid-column:1/-1}.section-title{margin-bottom:10px}input[type=range]{width:55%;accent-color:var(--red)}output{color:#ff9aa5;min-width:35px;text-align:right}select{background:#22222a;color:white;border:1px solid #444;border-radius:8px;padding:8px}button.action{width:100%;padding:12px;border:0;border-radius:10px;background:var(--red);color:white;font-weight:800;margin-top:10px}button.secondary{background:#292932;border:1px solid #444}#status{font-size:12px;color:#aaa;margin-top:10px;min-height:18px}.foot{text-align:center;color:#777;font-size:11px;margin-top:20px}@media(max-width:420px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand"><div class="mark">SP</div><div><h1>SHADOW PANEL</h1><div class="sub">MOBILE CONTROL CENTER</div></div></div><span class="pill">DEMO • v1.0</span></header>
+<section class="hero"><div class="eyebrow">PAINEL DE CONFIGURAÇÃO</div><h2>Seu espaço de treino</h2><p>Interface demonstrativa para organizar atalhos e preferências. Não se conecta ao Free Fire nem altera o jogo.</p></section>
+<div class="notice">⚠️ AIMBOT e HOLOGRAM são apenas controles visuais de demonstração. Não executam mira automática, ESP ou leitura de memória.</div>
+<div class="grid">
+<section class="card"><h3>AIMBOT <span style="color:#ff6677">•</span></h3><div class="desc">Alternância demonstrativa para o painel de treino.</div><div class="row"><span class="sub">ESTADO</span><button class="switch demo" role="switch" aria-checked="false" aria-label="Aimbot demonstrativo"></button></div></section>
+<section class="card"><h3>HOLOGRAM <span style="color:#ff6677">•</span></h3><div class="desc">Indicador visual fictício para alvos de teste.</div><div class="row"><span class="sub">ESTADO</span><button class="switch demo" role="switch" aria-checked="false" aria-label="Hologram demonstrativo"></button></div></section>
+<section class="card full"><div class="section-title">AJUSTES DE TREINO</div><div class="field"><label for="sens">Sensibilidade</label><input id="sens" type="range" min="0" max="200" value="100"><output id="sensVal">100</output></div><div class="field"><label for="smooth">Suavização visual</label><input id="smooth" type="range" min="0" max="100" value="35"><output id="smoothVal">35</output></div></section>
+<section class="card full"><div class="section-title">HOTKEYS CONFIGURÁVEIS</div><div class="field"><label for="aimKey">Atalho AIMBOT (demo)</label><select id="aimKey"><option>F5</option><option>F6</option><option>F7</option><option>F8</option><option>Insert</option><option>Home</option></select></div><div class="field"><label for="holoKey">Atalho HOLOGRAM (demo)</label><select id="holoKey"><option>F6</option><option>F5</option><option>F7</option><option>F8</option><option>Insert</option><option>Home</option></select></div><div class="desc">Atalhos funcionam nesta página enquanto ela estiver aberta e com foco. No celular, use os botões.</div><button class="action" id="save">SALVAR CONFIGURAÇÕES</button><button class="action secondary" id="reset">RESTAURAR PADRÕES</button><div id="status" aria-live="polite">Pronto para configurar.</div></section>
+</div><div class="foot">SHADOW PANEL • DEMONSTRAÇÃO LOCAL<br>Preferências salvas somente neste navegador.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),toggles=[...document.querySelectorAll('.demo')];
+function setT(el,v){el.setAttribute('aria-checked',String(v))}
+toggles.forEach(el=>el.onclick=()=>setT(el,el.getAttribute('aria-checked')!=='true'));
+[['sens','sensVal'],['smooth','smoothVal']].forEach(([a,b])=>$(a).oninput=()=>$(b).value=$(a).value);
+function snap(){return{toggles:toggles.map(x=>x.getAttribute('aria-checked')==='true'),sens:$('sens').value,smooth:$('smooth').value,aimKey:$('aimKey').value,holoKey:$('holoKey').value}}
+function apply(s){if(!s)return;toggles.forEach((x,i)=>setT(x,!!s.toggles?.[i]));$('sens').value=s.sens??100;$('smooth').value=s.smooth??35;$('sensVal').value=$('sens').value;$('smoothVal').value=$('smooth').value;$('aimKey').value=s.aimKey??'F5';$('holoKey').value=s.holoKey??'F6'}
+try{apply(JSON.parse(localStorage.getItem('shadowPanelPrefs')))}catch(e){}
+$('save').onclick=()=>{try{localStorage.setItem('shadowPanelPrefs',JSON.stringify(snap()));$('status').textContent='Configurações salvas neste navegador.'}catch(e){$('status').textContent='Não foi possível salvar.'}};
+$('reset').onclick=()=>{localStorage.removeItem('shadowPanelPrefs');apply({});$('status').textContent='Padrões restaurados.'};
+document.addEventListener('keydown',e=>{let k=e.key==='Insert'?'Insert':e.key.toUpperCase();if(k===$('aimKey').value.toUpperCase()){setT(toggles[0],toggles[0].getAttribute('aria-checked')!=='true');e.preventDefault()}else if(k===$('holoKey').value.toUpperCase()){setT(toggles[1],toggles[1].getAttribute('aria-checked')!=='true');e.preventDefault()}});
+</script></body></html>
